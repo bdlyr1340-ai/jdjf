@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأستاذ - لوحة التحكم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #050505; color: #e5e7eb; }
+        .card-noir { background: rgba(20, 20, 20, 0.8); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); }
+        .btn-gradient { background: linear-gradient(45deg, #1e40af, #3b82f6); transition: all 0.3s ease; }
+        .btn-gradient:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="max-w-md mx-auto mb-6 text-center">
+        <div class="relative inline-block">
+            <div class="w-20 h-20 rounded-full bg-blue-600 mx-auto mb-2 flex items-center justify-center text-2xl font-bold shadow-lg shadow-blue-500/20">أ</div>
+            <div class="absolute bottom-2 right-0 w-5 h-5 bg-green-500 border-2 border-black rounded-full"></div>
+        </div>
+        <h1 class="text-xl font-bold">الأستاذ للإشتراكات الرقمية</h1>
+        <p class="text-gray-500 text-sm">الإدارة السريعة للطلبات</p>
+    </div>
+
+    <div class="max-w-md mx-auto space-y-4">
+        
+        <h2 class="text-sm font-bold text-blue-400 mr-2">قائمة الخدمات</h2>
+        
+        <div class="card-noir p-4 rounded-2xl flex justify-between items-center shadow-xl">
+            <div>
+                <h3 class="font-bold">ChatGPT Plus</h3>
+                <p class="text-xs text-green-500 font-mono">15,000 IQD</p>
+            </div>
+            <button onclick="sendOrder('ChatGPT Plus', '15,000')" class="btn-gradient px-4 py-2 rounded-xl text-sm font-bold">إرسال تفاصيل</button>
+        </div>
+
+        <div class="card-noir p-4 rounded-2xl flex justify-between items-center shadow-xl">
+            <div>
+                <h3 class="font-bold">Netflix 4K</h3>
+                <p class="text-xs text-green-500 font-mono">10,000 IQD</p>
+            </div>
+            <button onclick="sendOrder('Netflix 4K', '10,000')" class="btn-gradient px-4 py-2 rounded-xl text-sm font-bold">إرسال تفاصيل</button>
+        </div>
+
+        <div class="card-noir p-5 rounded-3xl mt-8 border-t-2 border-blue-500/30">
+            <h2 class="text-sm font-bold mb-4">رد مخصص للزبون</h2>
+            <textarea id="customMsg" placeholder="اكتب ملاحظة للزبون هنا..." class="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:border-blue-500 h-24 mb-3"></textarea>
+            <button onclick="sendCustom()" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-gray-200">إرسال عبر واتساب</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-6">
+            <a href="https://www.instagram.com/k1rrar" class="card-noir p-3 rounded-xl text-center text-xs border-blue-500/20">انستقرام المتجر</a>
+            <a href="https://wa.me/9647711825115" class="card-noir p-3 rounded-xl text-center text-xs border-green-500/20">محادثة الدعم</a>
+        </div>
+    </div>
+
+    <script>
+        const myNumber = "9647711825115";
+
+        function sendOrder(service, price) {
+            const text = `أهلاً بك في متجر الأستاذ ✨%0A%0Aطلبك لخدمة: *${service}*%0Aالسعر: *${price} دينار*%0A%0Aطرق الدفع المتوفرة:%0A- زين كاش%0A- رصيد آسيا%0A%0Aيرجى إرسال صورة التحويل لتفعيل الاشتراك فوراً.`;
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function sendCustom() {
+            const msg = document.getElementById('customMsg').value;
+            if(!msg) return alert("اكتب شي أولاً معلم!");
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
